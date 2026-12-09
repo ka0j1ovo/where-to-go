@@ -211,8 +211,34 @@
     toCmp.href = "compare.html?c=" + encodeURIComponent(name);
     toCmp.textContent = "加入对比 →";
     actions.appendChild(toCmp);
+    var toAlbum = document.createElement("a");
+    toAlbum.className = "popover-link";
+    toAlbum.href = "https://ka0j1ovo.github.io/footprint/?city=" + encodeURIComponent(name);
+    toAlbum.target = "_blank";
+    toAlbum.rel = "noopener";
+    toAlbum.textContent = "我的足迹照片 →";
+    actions.appendChild(toAlbum);
 
     overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
     overlay.querySelector(".popover-close").addEventListener("click", function () { overlay.remove(); });
   };
+
+  // 从足迹相册点过来：?city=大理 直接把这座城的卡片弹出来
+  function openFromQuery() {
+    var wanted = "";
+    try {
+      wanted = new URLSearchParams(window.location.search).get("city") || "";
+    } catch (error) {
+      return;
+    }
+    if (!wanted) return;
+    if (!window.cityByName(wanted)) return;
+    window.showCityPopover(wanted);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", openFromQuery);
+  } else {
+    openFromQuery();
+  }
 })();
